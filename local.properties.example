@@ -1,0 +1,7 @@
+## Copy this file to local.properties and fill in your values.
+## local.properties is gitignored and must NOT be committed.
+
+sdk.dir=/path/to/your/Android/sdk
+
+# Get your API key from https://www.themealdb.com (Patreon supporters get production key)
+MEAL_DB_API_KEY=your_themealdb_api_key_here
