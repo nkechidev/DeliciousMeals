@@ -26,7 +26,7 @@ import com.nkechinnaji.deliciousmeals.ui.detail.CategoryDetailScreen
 import com.nkechinnaji.deliciousmeals.ui.detail.CategoryDetailViewModel
 import com.nkechinnaji.deliciousmeals.ui.detail.DetailScreen
 import com.nkechinnaji.deliciousmeals.ui.detail.DetailViewModel
-import com.nkechinnaji.deliciousmeals.ui.home.HomeScreen
+import com.nkechinnaji.deliciousmeals.ui.main.MainScreen
 import com.nkechinnaji.deliciousmeals.ui.theme.DeliciousMealsTheme
 import com.nkechinnaji.deliciousmeals.ui.welcome.WelcomeScreen
 
@@ -55,20 +55,11 @@ class MainActivity : ComponentActivity() {
                     ) {
                         composable("welcome") {
                             WelcomeScreen(
-                                onExploreClick = { navController.navigate("home") },
+                                onExploreClick = { navController.navigate("main") },
                             )
                         }
-                        composable("home") {
-                            HomeScreen(
-                                onMealClick = { mealId ->
-                                    navController.navigate("detail/$mealId")
-                                },
-                                onCategoryClick = { category ->
-                                    val name = category.strCategory.orEmpty()
-                                    val encoded = java.net.URLEncoder.encode(name, "UTF-8")
-                                    navController.navigate("category/$encoded")
-                                },
-                            )
+                        composable("main") {
+                            MainScreen(navController = navController)
                         }
                         composable(
                             route = "category/{categoryName}",
